@@ -1,0 +1,63 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "IBM Plex Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "IBM Plex Serif", ui-serif, Georgia, serif;
+  --color-ink: #102033;
+  --color-ink-soft: #4d5e72;
+  --color-paper: #f4f1ea;
+  --color-surface: #fffcf8;
+  --color-line: #e3ddd2;
+  --color-accent: #0e5bd7;
+  --color-accent-ink: #f5f8ff;
+  --color-accent-soft: #e7efff;
+  --color-good: #0d7a4f;
+  --color-good-soft: #e5f6ee;
+  --color-warn: #8a5a00;
+  --color-warn-soft: #fff4d6;
+  --color-bad: #a3262c;
+  --color-bad-soft: #fdeceb;
+  --color-bad-ink: #fff8f7;
+}
+
+@utility shadow-card {
+  box-shadow:
+    0 1px 2px rgb(16 32 51 / 0.05),
+    0 16px 40px rgb(16 32 51 / 0.06);
+}
+
+@layer base {
+  button:not(:disabled),
+  [role="button"]:not(:disabled) {
+    cursor: pointer;
+  }
+  html {
+    background: var(--color-paper);
+    color: var(--color-ink);
+  }
+  body {
+    font-family: var(--font-sans);
+    min-height: 100vh;
+    text-rendering: optimizeLegibility;
+  }
+  ::selection {
+    background: #d7e4ff;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .rise {
+    animation: rise 0.45s ease both;
+  }
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
